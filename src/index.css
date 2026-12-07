@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-navy-900: #161736;
+  --color-navy-800: #1f2047;
+  --color-navy-700: #2b2c5c;
+  /* Theme-aware tokens: cards/inputs and accent text */
+  --color-surface: #ffffff;
+  --color-accent: #7c3aed;
+}
+
+/*
+ * Dark theme. Follows Chrome's own light/dark setting (prefers-color-scheme).
+ * Most of the UI is built on the slate scale, so flipping that scale turns
+ * light backgrounds dark and dark text light. Tints used behind coloured text
+ * (badges, warnings) are swapped for deep versions, and text-only shades
+ * are lightened. Solid colours used behind white text (brand-600, red-600,
+ * emerald-600) are left alone.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #171a2e;
+    --color-accent: #c4b5fd;
+
+    --color-slate-50: #0e1020;
+    --color-slate-100: #1e293b;
+    --color-slate-200: #2d3a50;
+    --color-slate-300: #475569;
+    --color-slate-400: #7c8aa0;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #b4c0d0;
+    --color-slate-700: #cbd5e1;
+    --color-slate-800: #e2e8f0;
+    --color-slate-900: #f1f5f9;
+
+    --color-brand-50: #2a1f52;
+    --color-brand-100: #33275f;
+    --color-brand-200: #3d2f70;
+    --color-brand-700: #ddd6fe;
+
+    --color-amber-50: #33240a;
+    --color-amber-200: #6b4a12;
+    --color-amber-600: #fbbf24;
+    --color-amber-700: #fcd34d;
+    --color-amber-800: #fde68a;
+    --color-red-50: #3b1219;
+    --color-red-100: #5b1d26;
+    --color-red-800: #fecaca;
+    --color-emerald-50: #0b2e22;
+    --color-emerald-700: #6ee7b7;
+    --color-violet-50: #2e1a4f;
+    --color-violet-600: #c4b5fd;
+    --color-yellow-200: #a16207;
+  }
+}
+
+:root {
+  color-scheme: light dark; /* native selects, checkboxes and scrollbars follow the theme */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  min-width: 320px;
+}
+
+/* Slim scrollbars inside the narrow side panel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
+}
